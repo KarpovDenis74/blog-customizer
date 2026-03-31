@@ -32,31 +32,31 @@ export const ArticleParamsForm = ({
 	pageState,
 	onApply,
 }: ArticleParamsFormProps) => {
-	const [isOpen, setIsOpen] = useState(false);
+	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [formState, setFormState] = useState<ArticleStateType>(pageState);
 	const rootRef = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
-		if (isOpen) {
+		if (isMenuOpen) {
 			setFormState({ ...pageState });
 		}
-	}, [isOpen, pageState]);
+	}, [isMenuOpen, pageState]);
 
 	useEffect(() => {
-		if (!isOpen) return;
+		if (!isMenuOpen) return;
 
 		const handleMouseDown = (event: MouseEvent) => {
 			if (
 				rootRef.current &&
 				!rootRef.current.contains(event.target as Node)
 			) {
-				setIsOpen(false);
+				setIsMenuOpen(false);
 			}
 		};
 
 		document.addEventListener('mousedown', handleMouseDown);
 		return () => document.removeEventListener('mousedown', handleMouseDown);
-	}, [isOpen]);
+	}, [isMenuOpen]);
 
 	const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
@@ -72,12 +72,12 @@ export const ArticleParamsForm = ({
 	return (
 		<div ref={rootRef} className={styles.root}>
 			<ArrowButton
-				isOpen={isOpen}
-				onClick={() => setIsOpen((open) => !open)}
+				isOpen={isMenuOpen}
+				onClick={() => setIsMenuOpen((open) => !open)}
 			/>
 			<aside
 				className={clsx(styles.container, {
-					[styles.container_open]: isOpen,
+					[styles.container_open]: isMenuOpen,
 				})}>
 				<form className={styles.form} onSubmit={handleSubmit}>
 					<Text as='h2' size={31} weight={800} uppercase>
